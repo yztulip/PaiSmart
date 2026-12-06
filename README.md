@@ -55,7 +55,7 @@ PaiSmart 将文档上传、解析索引和带引用问答串成一条工作流�
 
 ## 检索评测
 
-[评测说明](docs/eval/paismart-evaluation.md)记录了 45 题对照的题集、指标口径和复现方式。仓库同时提供从内置示例文档开始的 [最小评测题集](src/main/resources/eval/sample-eval.jsonl)。
+[评测说明](docs/eval/paismart-evaluation.md)记录了 45 题对照的题集、指标口径和复现方式。手动上传本 README 后，可以使用 [最小评测题集](src/main/resources/eval/sample-eval.jsonl) 验证评测入口。
 
 ## 项目结构
 

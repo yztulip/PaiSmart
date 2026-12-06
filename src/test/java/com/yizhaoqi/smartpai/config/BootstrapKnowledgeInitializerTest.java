@@ -114,14 +114,14 @@ class BootstrapKnowledgeInitializerTest {
         when(documentVectorRepository.countByFileMd5(fileMd5)).thenReturn(0L);
         when(documentVectorRepository.countByFileMd5AndPageNumberIsNotNull(fileMd5)).thenReturn(0L);
         when(elasticsearchService.countByFileMd5(fileMd5)).thenReturn(0L);
-        doNothing().when(vectorizationService).vectorize(fileMd5, "1", "default", true, "system-bootstrap");
+        doNothing().when(vectorizationService).vectorize(fileMd5, "1", "DEFAULT", true, "system-bootstrap");
         when(minioClient.putObject(any(PutObjectArgs.class))).thenReturn(null);
 
         initializer.run();
 
         verify(minioClient).putObject(any(PutObjectArgs.class));
         verify(parseService).parseAndSave(anyString(), any(), anyString(), anyString(), anyBoolean());
-        verify(vectorizationService).vectorize(fileMd5, "1", "default", true, "system-bootstrap");
+        verify(vectorizationService).vectorize(fileMd5, "1", "DEFAULT", true, "system-bootstrap");
 
         ArgumentCaptor<FileUpload> captor = ArgumentCaptor.forClass(FileUpload.class);
         verify(fileUploadRepository).save(captor.capture());
@@ -130,7 +130,7 @@ class BootstrapKnowledgeInitializerTest {
         assertEquals(fileMd5, savedFile.getFileMd5());
         assertEquals("paismart.pdf", savedFile.getFileName());
         assertEquals("1", savedFile.getUserId());
-        assertEquals("default", savedFile.getOrgTag());
+        assertEquals("DEFAULT", savedFile.getOrgTag());
         assertTrue(savedFile.isPublic());
     }
 

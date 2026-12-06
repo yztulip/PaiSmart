@@ -39,7 +39,7 @@ import java.util.Set;
  */
 @Component
 @Order(3)
-@ConditionalOnProperty(name = "knowledge.bootstrap.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "knowledge.bootstrap.enabled", havingValue = "true")
 public class BootstrapKnowledgeInitializer implements CommandLineRunner {
 
     private static final Logger logger = LoggerFactory.getLogger(BootstrapKnowledgeInitializer.class);
@@ -52,7 +52,7 @@ public class BootstrapKnowledgeInitializer implements CommandLineRunner {
     private final MinioClient minioClient;
     private final UserRepository userRepository;
 
-    @Value("${knowledge.bootstrap.path:docs/paismart.pdf}")
+    @Value("${knowledge.bootstrap.path:README.md}")
     private String bootstrapDocumentPath;
 
     @Value("${knowledge.bootstrap.org-tag:default}")

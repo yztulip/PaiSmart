@@ -240,8 +240,8 @@ aliyun:
 
 knowledge:
   bootstrap:
-    enabled: ${KNOWLEDGE_BOOTSTRAP_ENABLED:true}
-    path: ${KNOWLEDGE_BOOTSTRAP_PATH:docs/paismart.pdf}
+    enabled: ${KNOWLEDGE_BOOTSTRAP_ENABLED:false}
+    path: ${KNOWLEDGE_BOOTSTRAP_PATH:README.md}
     org-tag: ${KNOWLEDGE_BOOTSTRAP_ORG_TAG:default}
     public: ${KNOWLEDGE_BOOTSTRAP_PUBLIC:true}
     user-id: ${KNOWLEDGE_BOOTSTRAP_USER_ID:system-bootstrap}
