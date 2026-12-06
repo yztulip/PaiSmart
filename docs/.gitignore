@@ -1,0 +1,5 @@
+# Local bind-mount sources for docker-compose.
+# 这些目录在容器里是数据/配置，文件不进仓库。
+mysql/conf/
+minio/config/
+redis/
